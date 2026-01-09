@@ -1,0 +1,16 @@
+@model EShop.Data.Entities.Movie
+
+<div class="card h-100">
+    @if (!string.IsNullOrWhiteSpace(Model.PosterUrl))
+    {
+        <img src="@Model.PosterUrl" class="card-img-top" alt="@Model.Title" />
+    }
+
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+
+        <span class="badge bg-secondary">@Model.Genre?.Name</span>
+    </div>
+</div>
+
+

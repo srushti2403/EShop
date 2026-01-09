@@ -1,0 +1,70 @@
+@model EShop.ViewModels.Movies.MoviesByGenreViewModel
+
+@{
+    ViewData["Title"] = $"Movies - {Model.GenreName}";
+    var pager = Model.Result.PageInfo;
+}
+
+<h2>@Model.GenreName</h2>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <p>No movies found in this genre.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var movie in Model.Result.Items)
+        {
+            <div class="col">
+                @await Html.PartialAsync("_MovieCard", movie)
+            </div>
+        }
+    </div>
+
+    <nav class="mt-4" aria-label="Pagination">
+        <ul class="pagination">
+
+            <li class="page-item @(pager.HasPrevious ? "" : "disabled")">
+                @if (pager.HasPrevious)
+                {
+                    <a class="page-link"
+                       asp-action="MoviesByGenre"
+                       asp-route-id="@Model.GenreId"
+                       asp-route-pageSize="@pager.PageSize"
+                       asp-route-pageNumber="@(pager.PageNumber - 1)">
+                        Previous
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">Previous</span>
+                }
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    Page @pager.PageNumber of @pager.TotalPages
+                </span>
+            </li>
+
+            <li class="page-item @(pager.HasNext ? "" : "disabled")">
+                @if (pager.HasNext)
+                {
+                    <a class="page-link"
+                       asp-action="MoviesByGenre"
+                       asp-route-id="@Model.GenreId"
+                       asp-route-pageSize="@pager.PageSize"
+                       asp-route-pageNumber="@(pager.PageNumber + 1)">
+                        Next
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">Next</span>
+                }
+            </li>
+
+        </ul>
+    </nav>
+}

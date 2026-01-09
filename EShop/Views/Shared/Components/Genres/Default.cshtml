@@ -1,0 +1,11 @@
+@model List<EShop.Data.Entities.Genre>
+
+<form class="d-flex" asp-controller="Movies" asp-action="MoviesByGenre" method="get">
+    <select class="form-select" name="id" onchange="this.form.submit()">
+        <option value="">Select Genre</option>
+        @foreach (var g in Model)
+        {
+            <option value="@g.Id">@g.Name</option>
+        }
+    </select>
+</form>
